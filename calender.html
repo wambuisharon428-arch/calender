@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, intial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        text-align: center;
+        font: italic 600 24px 'Playfair Display', serif;
+    }
+
+    video {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        left: 0;
+        top: 0;
+        z-index: -1;
+        filter: brightness(0.8);
+    }
+
+    #days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    button {
+        font-size: 28px;
+    }
+</style>
+
+<video src="bg.mp4" autoplay muted loop playsinline></video>
+<h1 id="title"></h1>
+<div id="days"></div>
+<p><button onclick="show(-1)">,</button> <button onclick="show(1)">,</button></p>
+
+<script>
+    let month = 0;
+    function add(tag, text) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        days.appendChild(el);
+    }
+    function show(step) {
+        month = (month + step + 12) % 12;
+        const first = new Date(2027, month, 1);
+        title.textContent = first.toLocaleString('en', { month: 'long', year: 'numeric' });
+        days.textContent = '';
+        for (const d of ['S', 'M', 'T', 'W', 'T', 'F', 'S']) add('b', d);
+        for (let i = 0; i < first.getDay(); i++) add('span', '');
+        const last = new Date(2027, month + 1, 0).getDate();
+        for (let d = 1; d <= last; d++) add('span', d);
+    }
+    show(0);
+</script>
